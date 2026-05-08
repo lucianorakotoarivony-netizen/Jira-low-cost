@@ -1,0 +1,53 @@
+<!-- tasks.html -->
+<div class="tasks-container">
+  <h1>📋 Tâches</h1>
+
+  <!-- Loading -->
+  @if (!tasks().length && !errorStatus()) {
+    <div class="loading">Chargement des tâches...</div>
+  }
+
+  <!-- Error -->
+  @if (errorStatus()) {
+    <div class="error">
+      <p>{{ errorMessage() }}</p>
+      <button (click)="dataService.loadTasksData()">Réessayer</button>
+    </div>
+  }
+
+  <!-- Tasks Table -->
+  @if (tasks().length > 0) {
+    <table class="tasks-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Statut</th>
+          <th>Priorité</th>
+          <th>Difficulté</th>
+          <th>Assignée à</th>
+          <th>Créée le</th>
+          <th>Créée par</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (task of tasks(); track task.id) {
+          <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.title }}</td>
+            <td><span class="badge" [class]="task.status">{{ task.status | taskStatus }}</span></td>
+            <td>{{ task.priority }}</td>
+            <td>{{ task.difficulty }}</td>
+            <td>{{ task.assignedTo ?? 'Libre' }}</td>
+            <td>{{ task.createdAt | date:'medium':'UTC' }}</td>
+            <td>{{ task.createdBy }}</td>
+            <td>
+              <a [routerLink]="['/dashboard/tasks', task.id]" class="detail-link">Voir détails</a>
+            </td>
+            
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
